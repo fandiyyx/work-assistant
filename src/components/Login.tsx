@@ -33,6 +33,7 @@ export default function Login({ configured, onDone }: { configured: boolean; onD
             Kata sandi belum diatur. Tambahkan secret <b>APP_PASSWORD</b> di pengaturan Worker Cloudflare.
           </p>
         )}
+        <input type="text" name="username" autoComplete="username" value="toko-mantap" readOnly hidden />
         <label className="field">
           Kata sandi
           <input

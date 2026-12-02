@@ -49,6 +49,17 @@ export default function App() {
     }
   }, []);
 
+  // Session expired or logged out in another tab: show the login screen again.
+  useEffect(() => {
+    const on = () => {
+      setSession({ configured: true, authed: false });
+      setState(null);
+      setError("");
+    };
+    window.addEventListener("auth-expired", on);
+    return () => window.removeEventListener("auth-expired", on);
+  }, []);
+
   useEffect(() => {
     api<{ configured: boolean; authed: boolean }>("/api/session")
       .then((s) => {
