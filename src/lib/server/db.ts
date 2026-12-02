@@ -1,17 +1,13 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 export type Env = {
-  DB: D1Database;
+  BUCKET: R2Bucket;
   APP_PASSWORD?: string;
 };
 
 export async function getEnv(): Promise<Env> {
   const { env } = await getCloudflareContext({ async: true });
   return env as unknown as Env;
-}
-
-export async function getDB(): Promise<D1Database> {
-  return (await getEnv()).DB;
 }
 
 export function json(data: unknown, init?: ResponseInit) {

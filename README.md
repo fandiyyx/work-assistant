@@ -9,23 +9,39 @@ Meja kerja web untuk Toko Mantap:
 - **QR Code** – QR WhatsApp toko atau link, siap cetak.
 - **Backup** – unduh / pulihkan semua data sebagai file JSON.
 
-File absen dan foto diproses di browser. Yang disimpan di database hanya hasil rekap, tugas dan pengaturan.
+File absen dan foto diproses di browser. Yang disimpan hanya hasil rekap, tugas dan pengaturan.
 
 ## Teknologi
 
 - Next.js 16 (App Router) + TypeScript + Tailwind CSS 4
 - Cloudflare Workers lewat [OpenNext](https://opennext.js.org/cloudflare)
-- Cloudflare D1 (SQLite) – binding `DB`, database `work-assistant-db`
+- Cloudflare R2 – binding `BUCKET`, bucket `work-assistant-data`
 - Login satu kata sandi (secret `APP_PASSWORD`)
+
+## Penyimpanan di R2
+
+Semua data disimpan sebagai file JSON di bucket `work-assistant-data`:
+
+| File | Isi |
+| --- | --- |
+| `data/todos.json` | daftar tugas |
+| `data/categories.json` | kategori tugas buatan sendiri |
+| `data/settings.json` | jam masuk, batas setengah hari, nomor QR, dll. |
+| `data/overrides.json` | ubahan manual hari kerja (`orang\|tanggal` → 1 / 0,5 / 0) |
+| `recaps/index.json` | daftar rekap mingguan |
+| `recaps/<id>.json` | data absen satu minggu |
+
+Setiap perubahan ditulis dengan pengecekan ETag (`onlyIf.etagMatches`) dan otomatis dicoba ulang,
+jadi dua perangkat yang menyimpan bersamaan tidak saling menimpa. Lihat `src/lib/server/store.ts`.
 
 ## Struktur
 
 ```
-src/app/api/*        API (session, state, todos, categories, settings, recaps, overrides, backup)
-src/components/*     Tab-tab aplikasi
-src/lib/absen.ts     Parser & perhitungan rekap absen
-migrations/          Skema database D1
-wrangler.jsonc       Konfigurasi Worker + D1
+src/app/api/*         API (session, state, todos, categories, settings, recaps, overrides, backup)
+src/components/*      Tab-tab aplikasi
+src/lib/absen.ts      Parser & perhitungan rekap absen
+src/lib/server/*      Login dan penyimpanan R2
+wrangler.jsonc        Konfigurasi Worker + R2
 ```
 
 ## Jalankan di komputer
@@ -33,14 +49,13 @@ wrangler.jsonc       Konfigurasi Worker + D1
 ```bash
 npm install
 cp .dev.vars.example .dev.vars        # isi APP_PASSWORD
-npm run db:migrate:local
-npm run dev                           # http://localhost:3000
+npm run dev                           # http://localhost:3000 (R2 lokal tiruan)
 npm run preview                       # versi Workers di http://localhost:8787
 ```
 
 ## Deploy ke Cloudflare
 
-Database D1 `work-assistant-db` sudah dibuat dan skemanya sudah dipasang.
+Bucket R2 `work-assistant-data` sudah dibuat.
 
 **Cara otomatis (disarankan): Workers Builds**
 
@@ -56,13 +71,4 @@ Database D1 `work-assistant-db` sudah dibuat dan skemanya sudah dipasang.
 npx wrangler login
 npx wrangler secret put APP_PASSWORD
 npm run deploy
-```
-
-## Mengubah database
-
-Tambah file baru di `migrations/` (misal `0002_tambah_kolom.sql`), lalu:
-
-```bash
-npm run db:migrate:local
-npm run db:migrate:remote
 ```

@@ -109,7 +109,7 @@ export default function TugasTab({ state, setState, saveSetting, onError }: Prop
   return (
     <section>
       <h2 className="h2">Daftar Tugas</h2>
-      <p className="mb-5 text-mute">Catat pekerjaan desain, cetak, kaca dan toko. Tersimpan di database, bisa dibuka dari perangkat mana saja.</p>
+      <p className="mb-5 text-mute">Catat pekerjaan desain, cetak, kaca dan toko. Tersimpan di Cloudflare R2, bisa dibuka dari perangkat mana saja.</p>
 
       <form className="card flex flex-wrap items-end gap-2.5" onSubmit={add}>
         <label className="field flex-[3_1_260px]">

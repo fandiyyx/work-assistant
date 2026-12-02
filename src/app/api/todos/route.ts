@@ -1,6 +1,7 @@
 import { guard } from "@/lib/server/auth";
-import { bad, getDB, json, readJson } from "@/lib/server/db";
+import { bad, json, readJson } from "@/lib/server/db";
 import { BASE_CATEGORIES } from "@/lib/categories";
+import { KEYS, newId, nowIso, safely, update, type Todo } from "@/lib/server/store";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -12,17 +13,17 @@ export async function POST(req: Request) {
   if (!text) return bad("Tugas kosong.");
   let category = String(b?.category ?? "").trim().replace(/\s+/g, " ").slice(0, 40) || "Lainnya";
   category = category.charAt(0).toUpperCase() + category.slice(1);
-  const due = b?.due && DATE.test(b.due) ? b.due : null;
+  const todo: Todo = { id: newId(), text, category, due: b?.due && DATE.test(b.due) ? b.due : null, done: false, created_at: nowIso() };
 
-  const db = await getDB();
-  const isBase = BASE_CATEGORIES.some((c) => c.toLowerCase() === category.toLowerCase());
-  const stmts = [
-    db.prepare("INSERT INTO todos (text, category, due) VALUES (?, ?, ?) RETURNING id, text, category, due, done, created_at").bind(text, category, due),
-  ];
-  if (!isBase) stmts.push(db.prepare("INSERT OR IGNORE INTO categories (name) VALUES (?)").bind(category));
-  const [ins] = await db.batch(stmts);
-  const row = ins.results[0] as Record<string, unknown>;
-  return json({ ...row, done: !!row.done });
+  return safely(async () => {
+    await update<Todo[]>(KEYS.todos, [], (list) => [todo, ...list]);
+    const isBase = BASE_CATEGORIES.some((c) => c.toLowerCase() === category.toLowerCase());
+    if (!isBase)
+      await update<string[]>(KEYS.categories, [], (cats) =>
+        cats.some((c) => c.toLowerCase() === category.toLowerCase()) ? cats : [...cats, category],
+      );
+    return json(todo);
+  });
 }
 
 // DELETE /api/todos?done=1 removes all finished tasks
@@ -30,6 +31,13 @@ export async function DELETE(req: Request) {
   const denied = await guard();
   if (denied) return denied;
   if (new URL(req.url).searchParams.get("done") !== "1") return bad("Parameter tidak dikenal.");
-  const r = await (await getDB()).prepare("DELETE FROM todos WHERE done = 1").run();
-  return json({ deleted: r.meta.changes });
+  return safely(async () => {
+    let deleted = 0;
+    await update<Todo[]>(KEYS.todos, [], (list) => {
+      const keep = list.filter((t) => !t.done);
+      deleted = list.length - keep.length;
+      return keep;
+    });
+    return json({ deleted });
+  });
 }
