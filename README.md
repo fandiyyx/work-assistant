@@ -14,7 +14,7 @@ File absen dan foto diproses di browser. Yang disimpan hanya hasil rekap, tugas 
 ## Teknologi
 
 - Next.js 16 (App Router) + TypeScript + Tailwind CSS 4
-- Cloudflare Workers lewat [OpenNext](https://opennext.js.org/cloudflare)
+- Cloudflare **Pages**: tampilan diekspor statis (`out/`), API di **Pages Functions** (`functions/api/[[path]].ts`)
 - Cloudflare R2 – binding `BUCKET`, bucket `work-assistant-data`
 - Login satu kata sandi (secret `APP_PASSWORD`)
 
@@ -32,16 +32,16 @@ Semua data disimpan sebagai file JSON di bucket `work-assistant-data`:
 | `recaps/<id>.json` | data absen satu minggu |
 
 Setiap perubahan ditulis dengan pengecekan ETag (`onlyIf.etagMatches`) dan otomatis dicoba ulang,
-jadi dua perangkat yang menyimpan bersamaan tidak saling menimpa. Lihat `src/lib/server/store.ts`.
+jadi dua perangkat yang menyimpan bersamaan tidak saling menimpa. Lihat `server/store.ts`.
 
 ## Struktur
 
 ```
-src/app/api/*         API (session, state, todos, categories, settings, recaps, overrides, backup)
-src/components/*      Tab-tab aplikasi
-src/lib/absen.ts      Parser & perhitungan rekap absen
-src/lib/server/*      Login dan penyimpanan R2
-wrangler.jsonc        Konfigurasi Worker + R2
+src/app, src/components   Tampilan (Next.js, diekspor statis ke out/)
+src/lib/absen.ts          Parser & perhitungan rekap absen
+functions/api/[[path]].ts Pages Function untuk semua /api/*
+server/                   API, login dan penyimpanan R2
+wrangler.jsonc            Konfigurasi Pages + binding R2
 ```
 
 ## Jalankan di komputer
@@ -49,26 +49,26 @@ wrangler.jsonc        Konfigurasi Worker + R2
 ```bash
 npm install
 cp .dev.vars.example .dev.vars        # isi APP_PASSWORD
-npm run dev                           # http://localhost:3000 (R2 lokal tiruan)
-npm run preview                       # versi Workers di http://localhost:8787
+npm run preview                       # build + Pages lokal (R2 tiruan) di http://localhost:8788
 ```
 
-## Deploy ke Cloudflare
+`npm run dev` hanya menjalankan tampilan; API butuh `npm run preview`.
 
-Bucket R2 `work-assistant-data` sudah dibuat.
+## Deploy ke Cloudflare Pages
 
-**Cara otomatis (disarankan): Workers Builds**
+Bucket R2 `work-assistant-data` sudah dibuat. Proyek Pages membaca `wrangler.jsonc`, jadi binding R2 `BUCKET` terpasang otomatis.
 
-1. Cloudflare dashboard → **Workers & Pages** → **Create** → **Import a repository** → pilih `work-assistant`.
-2. Build command: `npx opennextjs-cloudflare build`
-   Deploy command: `npx opennextjs-cloudflare deploy`
-3. Setelah deploy pertama: Worker `work-assistant` → **Settings → Variables and Secrets** → tambah **Secret** `APP_PASSWORD`.
-4. Setiap `git push` ke `main` akan deploy otomatis.
+1. Cloudflare dashboard → **Workers & Pages** → proyek Pages `work-assistant` (atau **Create → Pages → Connect to Git**).
+2. **Settings → Build**:
+   - Framework preset: *None*
+   - Build command: `npx next build`
+   - Build output directory: `out`
+3. **Settings → Variables and Secrets** → tambah **Secret** `APP_PASSWORD` (untuk Production).
+4. Setiap `git push` ke `main` akan deploy otomatis. Branch lain mendapat link preview.
 
-**Cara manual**
+Deploy manual dari komputer:
 
 ```bash
 npx wrangler login
-npx wrangler secret put APP_PASSWORD
 npm run deploy
 ```

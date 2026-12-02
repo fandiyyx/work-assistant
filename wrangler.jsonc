@@ -1,25 +1,15 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
+  // Cloudflare Pages project: static Next.js export in out/ + Pages Functions in functions/
   "name": "work-assistant",
-  "main": ".open-next/worker.js",
+  "pages_build_output_dir": "out",
   "compatibility_date": "2026-11-15",
-  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  "assets": {
-    "directory": ".open-next/assets",
-    "binding": "ASSETS"
-  },
-  "services": [
-    {
-      "binding": "WORKER_SELF_REFERENCE",
-      "service": "work-assistant"
-    }
-  ],
+  "compatibility_flags": ["nodejs_compat"],
   "r2_buckets": [
     {
-      // All app data is stored as JSON files in this bucket (see src/lib/server/store.ts)
+      // All app data is stored as JSON files in this bucket (see server/store.ts)
       "binding": "BUCKET",
       "bucket_name": "work-assistant-data"
     }
-  ],
-  "observability": { "enabled": true }
+  ]
 }
