@@ -10,6 +10,7 @@ import CetakTab from "./CetakTab";
 import GambarTab from "./GambarTab";
 import QrTab from "./QrTab";
 import BackupBar from "./BackupBar";
+import PengaturanTab from "./PengaturanTab";
 
 const TABS = [
   ["absen", "Rekap Absen"],
@@ -17,6 +18,7 @@ const TABS = [
   ["cetak", "Ukuran Cetak"],
   ["gambar", "Gambar"],
   ["qr", "QR Code"],
+  ["pengaturan", "Pengaturan"],
 ] as const;
 type Tab = (typeof TABS)[number][0];
 
@@ -131,6 +133,7 @@ export default function App() {
             {tab === "cetak" && <CetakTab />}
             {tab === "gambar" && <GambarTab />}
             {tab === "qr" && <QrTab settings={state.settings} saveSetting={saveSetting} />}
+            {tab === "pengaturan" && <PengaturanTab />}
             <BackupBar reload={load} />
           </>
         )}

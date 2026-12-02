@@ -1,6 +1,7 @@
 // All /api/* endpoints. Called from functions/api/[[path]].ts (Cloudflare Pages Functions).
 import { BASE_CATEGORIES } from "../src/lib/categories";
-import { clearCookie, guard, isAuthed, passwordMatches, sessionCookie } from "./auth";
+import { clearCookie, guard, isAuthed, isConfigured, passwordMatches, passwordProblem, savePassword, sessionCookie } from "./auth";
+import { DEFAULT_ICON } from "./icon";
 import { bad, json, readJson, type Env } from "./http";
 import { ConflictError, KEYS, getJSON, loadRecap, newId, nowIso, putJSON, update, type RecapMeta, type Records, type Todo } from "./store";
 
@@ -18,7 +19,8 @@ export async function handleApi(req: Request, env: Env, path: string[]): Promise
   const id = Number(sub);
   const ctx: Ctx = { req, env, b: env.BUCKET, url, id };
 
-  if (resource === "session") return session(ctx);
+  if (resource === "session") return sub === "setup" ? setup(ctx) : session(ctx);
+  if (resource === "favicon" && req.method === "GET") return getFavicon(ctx);
 
   const denied = await guard(req, env);
   if (denied) return denied;
@@ -37,6 +39,9 @@ export async function handleApi(req: Request, env: Env, path: string[]): Promise
     "PUT overrides": putOverride,
     "GET backup": getBackup,
     "POST backup": restoreBackup,
+    "PUT password": changePassword,
+    "PUT favicon": putFavicon,
+    "DELETE favicon": deleteFavicon,
   };
   const key = `${req.method} ${resource}${sub !== undefined ? "/:id" : ""}`;
   const fn = route[key];
@@ -53,10 +58,10 @@ export async function handleApi(req: Request, env: Env, path: string[]): Promise
 // ---------- session ----------
 async function session({ req, env, url }: Ctx) {
   if (req.method === "GET") {
-    return json({ configured: !!env.APP_PASSWORD, authed: await isAuthed(req, env) });
+    return json({ configured: await isConfigured(env), authed: await isAuthed(req, env) });
   }
   if (req.method === "POST") {
-    if (!env.APP_PASSWORD) return bad("APP_PASSWORD belum diatur di Cloudflare.", 503);
+    if (!(await isConfigured(env))) return bad("Kata sandi belum dibuat.", 409);
     const b = await readJson<{ password?: string }>(req);
     if (!(await passwordMatches(env, String(b?.password ?? "")))) {
       await new Promise((r) => setTimeout(r, 600)); // slow down guessing
@@ -66,6 +71,66 @@ async function session({ req, env, url }: Ctx) {
   }
   if (req.method === "DELETE") return json({ authed: false }, { headers: { "Set-Cookie": clearCookie } });
   return bad("Metode tidak didukung.", 405);
+}
+
+// First run only: create the password when none exists yet.
+async function setup({ req, env, url }: Ctx) {
+  if (req.method !== "POST") return bad("Metode tidak didukung.", 405);
+  if (await isConfigured(env)) return bad("Kata sandi sudah dibuat. Silakan masuk.", 409);
+  const body = await readJson<{ password?: string }>(req);
+  const pw = String(body?.password ?? "");
+  const problem = passwordProblem(pw);
+  if (problem) return bad(problem);
+  await savePassword(env, pw);
+  return json({ authed: true }, { headers: { "Set-Cookie": await sessionCookie(env, url.protocol === "https:") } });
+}
+
+async function changePassword({ req, env, url }: Ctx) {
+  const body = await readJson<{ current?: string; next?: string }>(req);
+  if (!(await passwordMatches(env, String(body?.current ?? "")))) {
+    await new Promise((r) => setTimeout(r, 600));
+    return bad("Kata sandi lama salah.", 403);
+  }
+  const next = String(body?.next ?? "");
+  const problem = passwordProblem(next);
+  if (problem) return bad(problem);
+  await savePassword(env, next);
+  // Old sessions are now invalid everywhere; give this device a fresh one.
+  return json({ ok: true }, { headers: { "Set-Cookie": await sessionCookie(env, url.protocol === "https:") } });
+}
+
+// ---------- favicon ----------
+const ICON_TYPES = new Set(["image/png", "image/svg+xml", "image/x-icon", "image/vnd.microsoft.icon", "image/jpeg", "image/webp"]);
+const ICON_HEADERS = {
+  "Cache-Control": "no-cache",
+  "X-Content-Type-Options": "nosniff",
+  // an uploaded SVG must never run scripts when opened directly
+  "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'",
+};
+
+async function getFavicon({ b, req }: Ctx) {
+  const obj = await b.get(KEYS.favicon, { onlyIf: req.headers });
+  if (!obj) return new Response(DEFAULT_ICON, { headers: { ...ICON_HEADERS, "Content-Type": "image/svg+xml" } });
+  const headers = new Headers(ICON_HEADERS);
+  headers.set("Content-Type", obj.httpMetadata?.contentType || "image/png");
+  headers.set("ETag", obj.httpEtag);
+  if (!("body" in obj)) return new Response(null, { status: 304, headers });
+  return new Response(obj.body, { headers });
+}
+
+async function putFavicon({ req, b }: Ctx) {
+  const type = (req.headers.get("Content-Type") || "").split(";")[0].trim().toLowerCase();
+  if (!ICON_TYPES.has(type)) return bad("Format ikon harus PNG, SVG, ICO, JPG atau WebP.");
+  const data = await req.arrayBuffer();
+  if (!data.byteLength) return bad("File ikon kosong.");
+  if (data.byteLength > 256 * 1024) return bad("Ikon maksimal 256 KB.");
+  await b.put(KEYS.favicon, data, { httpMetadata: { contentType: type } });
+  return json({ ok: true });
+}
+
+async function deleteFavicon({ b }: Ctx) {
+  await b.delete(KEYS.favicon);
+  return json({ ok: true });
 }
 
 // ---------- state ----------

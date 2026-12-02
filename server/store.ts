@@ -7,6 +7,8 @@
 //   data/overrides.json    Record<"personKey|YYYY-MM-DD", number>
 //   recaps/index.json      RecapMeta[]
 //   recaps/<id>.json       [name, date, times][]
+//   data/auth.json         password hash (see server/auth.ts)
+//   data/favicon           uploaded app icon (binary)
 //
 // Every read-modify-write goes through `update`, which only writes when the object's
 // ETag is unchanged since it was read and retries otherwise, so two devices saving
@@ -23,6 +25,8 @@ export const KEYS = {
   overrides: "data/overrides.json",
   recapIndex: "recaps/index.json",
   recap: (id: number) => `recaps/${id}.json`,
+  auth: "data/auth.json",
+  favicon: "data/favicon",
 };
 
 const JSON_META = { httpMetadata: { contentType: "application/json" } };
