@@ -15,7 +15,7 @@ export default function BackupBar({ reload }: { reload: () => Promise<void> }) {
           <b>Cadangan data</b>
           <br />
           <small className="note">
-            Semua data sudah tersimpan di database Cloudflare. Unduh backup sesekali untuk arsip, atau untuk memindahkan data.
+            Semua data sudah tersimpan di Cloudflare R2. Unduh backup sesekali untuk arsip, atau untuk memindahkan data.
           </small>
         </div>
         <button

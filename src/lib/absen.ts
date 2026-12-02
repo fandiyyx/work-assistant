@@ -53,7 +53,14 @@ export function parseLines(lines: string[]) {
   const recs: Rec[] = [];
   let skipped = 0;
   for (const raw of lines) {
-    const l = raw.replace(/\s+/g, " ").trim();
+    const l = raw
+      .replace(/\s+/g, " ")
+      .replace(/\b(\d{1,2})[:.](\d{2})(?:[:.]\d{2})?\s*([AaPp])\.?[Mm]\.?/g, (_, h, m, ap) => {
+        let hh = Number(h) % 12;
+        if (ap.toLowerCase() === "p") hh += 12;
+        return `${pad(hh)}:${m}`;
+      })
+      .trim();
     if (!l) continue;
     let name: string, d: string, mo: string, y: string, t: string;
     let m = l.match(RX);

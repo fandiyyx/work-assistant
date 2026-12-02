@@ -4,6 +4,8 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Work Assistant · Toko Mantap",
   description: "Rekap absen mingguan, daftar tugas dan alat desain untuk Toko Mantap.",
+  // Served by the Pages Function: the uploaded icon from Pengaturan, or the default one.
+  icons: { icon: "/api/favicon", apple: "/api/favicon" },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };

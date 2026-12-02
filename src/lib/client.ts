@@ -13,6 +13,7 @@ export async function api<T = unknown>(path: string, init?: RequestInit & { body
     cache: "no-store",
   });
   const data = (await res.json().catch(() => ({}))) as { error?: string };
+  if (res.status === 401 && !path.startsWith("/api/session")) window.dispatchEvent(new Event("auth-expired"));
   if (!res.ok) throw new ApiError(data.error || `Gagal (${res.status})`, res.status);
   return data as T;
 }

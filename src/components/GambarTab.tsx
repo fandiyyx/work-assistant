@@ -91,14 +91,18 @@ export default function GambarTab() {
           res.push({ key: f.name + i, src: "", name: f.name, blob: new Blob(), out: "", info: "Tidak bisa dibaca" });
         }
       }
-      if (!cancelled) {
-        setOuts(res);
-        setMsg("");
+      if (cancelled) {
+        urls.forEach((u) => URL.revokeObjectURL(u));
+        return;
       }
+      setOuts((prev) => {
+        prev.forEach((o) => o.src && URL.revokeObjectURL(o.src));
+        return res;
+      });
+      setMsg("");
     })();
     return () => {
       cancelled = true;
-      urls.forEach((u) => URL.revokeObjectURL(u));
     };
   }, [files, max, fmt, q]);
 

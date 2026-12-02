@@ -5,18 +5,15 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "wrangler pages dev",
     "lint": "eslint",
     "postinstall": "node scripts/copy-pdf-worker.mjs",
-    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
-    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
-    "db:migrate:local": "wrangler d1 migrations apply work-assistant-db --local",
-    "db:migrate:remote": "wrangler d1 migrations apply work-assistant-db --remote"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.functions.json",
+    "preview": "next build && wrangler pages dev",
+    "deploy": "next build && wrangler pages deploy",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },
   "dependencies": {
-    "@opennextjs/cloudflare": "^1.20.19",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.9",
     "next": "16.4.6",
