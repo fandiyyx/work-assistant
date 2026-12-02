@@ -1,5 +1,13 @@
 # Work Assistant · Toko Mantap
 
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-663399?style=for-the-badge&logo=css&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Cloudflare Pages](https://img.shields.io/badge/Cloudflare_Pages-F38020?style=for-the-badge&logo=cloudflarepages&logoColor=white)
+![Cloudflare R2](https://img.shields.io/badge/Cloudflare_R2-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)
+
 Meja kerja web untuk Toko Mantap:
 
 - **Rekap Absen** – masukkan file PDF/Excel/CSV dari Attendance Management (mesin Solution P207), rekap mingguan langsung jadi: hari kerja, setengah hari (½), tanda terlambat, klik sel untuk ubah manual, riwayat per minggu, unduh PDF A4 portrait, salin ke Excel.
