@@ -14,12 +14,11 @@
       "service": "work-assistant"
     }
   ],
-  "d1_databases": [
+  "r2_buckets": [
     {
-      "binding": "DB",
-      "database_name": "work-assistant-db",
-      "database_id": "cd4bc56a-9bfb-4898-aea1-e98b4b955ce2",
-      "migrations_dir": "migrations"
+      // All app data is stored as JSON files in this bucket (see src/lib/server/store.ts)
+      "binding": "BUCKET",
+      "bucket_name": "work-assistant-data"
     }
   ],
   "observability": { "enabled": true }
