@@ -128,7 +128,7 @@ export default function GambarTab() {
         >
           <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden className="flex-none">
             <rect x="4" y="7" width="32" height="26" rx="3" fill="none" stroke="currentColor" strokeWidth="2" />
-            <circle cx="14" cy="16" r="3" fill="#d6127e" />
+            <circle cx="14" cy="16" r="3" fill="#2563eb" />
             <path d="M6 31l10-10 7 7 4-4 9 9" fill="none" stroke="currentColor" strokeWidth="2" />
           </svg>
           <div className="text-center">

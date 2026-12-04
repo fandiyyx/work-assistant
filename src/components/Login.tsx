@@ -34,9 +34,9 @@ export default function Login({ configured, onDone }: { configured: boolean; onD
         <img src="/api/favicon" alt="" className="mb-3 size-12 rounded-xl" />
         <h1 className="text-[28px] leading-tight font-extrabold">Work Assistant</h1>
         <p className="note mb-4">
-          {setup ? "Toko Mantap · pertama kali dibuka. Buat kata sandi untuk mengunci aplikasi ini." : "Toko Mantap · masukkan kata sandi untuk membuka."}
+          {setup ? "Pertama kali dibuka. Buat kata sandi untuk mengunci aplikasi ini." : "Masukkan kata sandi untuk membuka."}
         </p>
-        <input type="text" name="username" autoComplete="username" value="toko-mantap" readOnly hidden />
+        <input type="text" name="username" autoComplete="username" value="work-assistant" readOnly hidden />
         <label className="field">
           {setup ? "Kata sandi baru (min. 6 karakter)" : "Kata sandi"}
           <input

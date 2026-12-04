@@ -111,7 +111,7 @@ export default function PengaturanTab() {
         <form className="card p-4" onSubmit={changePassword}>
           <b className="block mb-3">Ganti kata sandi</b>
           <p className="note mb-4">Setelah diganti, semua perangkat lain otomatis keluar.</p>
-          <input type="text" name="username" autoComplete="username" value="toko-mantap" readOnly hidden />
+          <input type="text" name="username" autoComplete="username" value="work-assistant" readOnly hidden />
           <label className="field mb-3">
             Kata sandi lama
             <input className="input" type="password" autoComplete="current-password" value={cur} onChange={(e) => setCur(e.target.value)} required />

@@ -80,7 +80,7 @@ export default function QrTab({ settings, saveSetting }: Props) {
     <section className="space-y-6">
       <div className="flex flex-col gap-2">
         <h2 className="h2">QR Code</h2>
-        <p className="text-mute">Buat QR untuk brosur, stiker, nota atau katalog: WhatsApp toko, lokasi, atau link apa saja.</p>
+        <p className="text-mute">Buat QR untuk brosur, stiker, nota atau katalog: WhatsApp, lokasi, atau link apa saja.</p>
       </div>
 
       <div className="grid gap-6 grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))]">
@@ -101,7 +101,7 @@ export default function QrTab({ settings, saveSetting }: Props) {
               </label>
               <label className="field mb-3">
                 Pesan pembuka (opsional)
-                <input className="input" placeholder="Halo Toko Mantap, saya mau tanya harga…" value={pesan} onChange={(e) => setPesan(e.target.value)} />
+                <input className="input" placeholder="Halo, saya mau tanya harga…" value={pesan} onChange={(e) => setPesan(e.target.value)} />
               </label>
             </>
           ) : (

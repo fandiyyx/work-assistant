@@ -136,7 +136,7 @@ export default function AbsenTab({ state, reload, saveSetting, onError }: Props)
     const M = 6, W = 210 - 2 * M, FS = 14;
     doc.setFont("helvetica", "bold");
     doc.setFontSize(16);
-    doc.text("Rekap Absensi Mingguan - Toko Mantap", M, M + 7);
+    doc.text("Rekap Absensi Mingguan", M, M + 7);
     doc.setFontSize(11);
     doc.text(`Periode: ${fmtD(cols[0])} - ${fmtD(cols[cols.length - 1])}     ½ = setengah hari`, M, M + 13);
     const nCol = cols.length + 1, noW = 9, nmW = 32, cW = (W - noW - nmW) / nCol;
@@ -200,11 +200,11 @@ export default function AbsenTab({ state, reload, saveSetting, onError }: Props)
     const n = cols.length + 3;
     const html =
       `<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body><table style="border-collapse:collapse;font-family:Calibri,Arial,sans-serif;font-size:11pt">` +
-      `<tr><td colspan="${n}" style="font-size:14pt;font-weight:700">Rekap Absensi Mingguan - Toko Mantap</td></tr>` +
+      `<tr><td colspan="${n}" style="font-size:14pt;font-weight:700">Rekap Absensi Mingguan</td></tr>` +
       `<tr><td colspan="${n}">Periode: ${esc(per)} · (½) = setengah hari</td></tr><tr><td colspan="${n}"></td></tr>` +
       `<tr>${["No", "Nama", ...dayHead, "Total hari"].map(th).join("")}</tr>${rows}${foot}</table></body></html>`;
     const tsv = [
-      ["Rekap Absensi Mingguan - Toko Mantap"],
+      ["Rekap Absensi Mingguan"],
       ["Periode: " + per],
       [],
       ["No", "Nama", ...dayHead, "Total hari"],
@@ -247,7 +247,7 @@ export default function AbsenTab({ state, reload, saveSetting, onError }: Props)
           <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden className="flex-none">
             <rect x="7" y="3" width="26" height="34" rx="3" fill="none" stroke="currentColor" strokeWidth="2" />
             <path d="M13 13h14M13 19h14M13 25h9" stroke="currentColor" strokeWidth="2" />
-            <circle cx="29" cy="30" r="7" fill="#d6127e" />
+            <circle cx="29" cy="30" r="7" fill="#2563eb" />
             <path d="M29 26v8M25 30h8" stroke="#fff" strokeWidth="2" />
           </svg>
           <div className="text-center">

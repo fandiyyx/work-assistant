@@ -110,7 +110,7 @@ export default function TugasTab({ state, setState, saveSetting, onError }: Prop
     <section className="space-y-6">
       <div className="flex flex-col gap-2">
         <h2 className="h2">Daftar Tugas</h2>
-        <p className="text-mute">Catat pekerjaan desain, cetak, kaca dan toko. Tersimpan di Cloudflare R2, bisa dibuka dari perangkat mana saja.</p>
+        <p className="text-mute">Catat pekerjaan dan tenggatnya. Tersimpan otomatis dan bisa dibuka dari perangkat mana saja.</p>
       </div>
 
       <form className="card p-4 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-3" onSubmit={add}>

@@ -1,33 +1,34 @@
 @import "tailwindcss";
 
-/* Kertas kartu absen: kertas krem, tinta biru tua, garis cokelat, penanda magenta. */
+/* Palet netral yang tenang: latar abu muda, tinta gelap, satu aksen biru,
+   warna status (merah/hijau/kuning) dipakai seperlunya saja. */
 :root {
-  --bg: #fbfbf2;
-  --card: #ffffff;
-  --ink: #13242e;
-  --mute: #5b6b73;
-  --line: #e4dccb;
-  --brown: #a8551b;
-  --sea: #bfe3ee;
-  --mag: #d6127e;
-  --amb: #fff1c9;
-  --late: #fde3ef;
-  --okbg: #dff3e6;
+  --bg: #f5f6f8; /* latar halaman */
+  --card: #ffffff; /* kartu & panel */
+  --ink: #16191f; /* teks utama, tombol, header */
+  --mute: #6b7280; /* teks sekunder */
+  --line: #e5e7eb; /* garis & border */
+  --brown: #2563eb; /* aksen (checkbox, area unggah, tenggat hari ini, fokus) */
+  --sea: #eaf1ff; /* tint aksen (hover/drag) */
+  --mag: #dc2626; /* peringatan / lewat tenggat */
+  --amb: #fff7e6; /* pesan info/catatan */
+  --late: #fdecec; /* baris lewat tenggat */
+  --okbg: #e8f6ee; /* status berhasil */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0d1c24;
-    --card: #13262f;
-    --ink: #e6eef1;
-    --mute: #9fb1b8;
-    --line: #24414d;
-    --brown: #e39a62;
-    --sea: #1d4b5c;
-    --mag: #ff5fb0;
-    --amb: #4a3d12;
-    --late: #4d1a33;
-    --okbg: #173a26;
+    --bg: #0f1216;
+    --card: #181b21;
+    --ink: #e9ebef; /* jadi terang: header & tombol terbalik di mode gelap */
+    --mute: #9aa2ad;
+    --line: #272c34;
+    --brown: #6aa0ff;
+    --sea: #1b2740;
+    --mag: #ff7a7a;
+    --amb: #33301f;
+    --late: #3a2020;
+    --okbg: #163024;
   }
 }
 
@@ -43,7 +44,7 @@
   --color-amb: var(--amb);
   --color-late: var(--late);
   --color-okbg: var(--okbg);
-  --font-sans: "Overpass", system-ui, sans-serif;
+  --font-sans: "Overpass", system-ui, -apple-system, sans-serif;
 }
 
 * {
@@ -58,45 +59,63 @@ body {
 }
 
 @layer components {
+  /* Tombol utama: isi penuh, satu warna */
   .btn {
     display: inline-flex;
     min-height: 2.75rem;
     cursor: pointer;
     align-items: center;
     justify-content: center;
-    border-radius: 10px;
-    border-width: 1.5px;
-    border-color: var(--ink);
+    gap: 0.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--ink);
     background-color: var(--ink);
-    padding-left: 18px;
-    padding-right: 18px;
-    font-size: 15px;
+    padding-inline: 1.1rem;
+    font-size: 0.9375rem;
     font-weight: 600;
     color: var(--bg);
+    transition: opacity 0.12s ease;
+  }
+
+  .btn:hover:not(:disabled) {
+    opacity: 0.88;
   }
 
   .btn:disabled {
     cursor: default;
-    opacity: 0.45;
+    opacity: 0.4;
   }
 
+  /* Tombol sekunder: garis saja */
   .btn-alt {
     background-color: transparent;
+    border-color: var(--line);
     color: var(--ink);
   }
 
+  .btn-alt:hover:not(:disabled) {
+    opacity: 1;
+    border-color: var(--ink);
+  }
+
+  /* Chip filter / pilihan */
   .chip {
+    display: inline-flex;
+    align-items: center;
     min-height: 2.25rem;
     cursor: pointer;
     border-radius: 9999px;
-    border-width: 1.5px;
-    border-color: var(--line);
-    background-color: var(--bg);
-    padding-left: 0.75rem;
-    padding-right: 0.75rem;
+    border: 1px solid var(--line);
+    background-color: var(--card);
+    padding-inline: 0.85rem;
     font-size: 0.875rem;
     font-weight: 600;
     color: var(--ink);
+    transition: border-color 0.12s ease;
+  }
+
+  .chip:hover {
+    border-color: var(--mute);
   }
 
   .chip[aria-pressed="true"] {
@@ -105,146 +124,81 @@ body {
     color: var(--bg);
   }
 
+  /* Kartu / panel */
   .card {
     border-radius: 0.75rem;
-    border-width: 1px;
-    border-color: var(--line);
+    border: 1px solid var(--line);
     background-color: var(--card);
-    padding: 1rem;
+    padding: 1.25rem;
   }
 
+  /* Label + kontrol tersusun vertikal */
   .field {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.35rem;
     font-size: 0.875rem;
+    font-weight: 500;
     color: var(--mute);
   }
 
   .input {
     min-height: 2.75rem;
     border-radius: 0.5rem;
-    border-width: 1.5px;
-    border-color: var(--line);
-    background-color: var(--bg);
-    padding-left: 0.625rem;
-    padding-right: 0.625rem;
+    border: 1px solid var(--line);
+    background-color: var(--card);
+    padding-inline: 0.75rem;
     font-size: 1rem;
     color: var(--ink);
   }
 
+  .input:hover {
+    border-color: var(--mute);
+  }
+
   .note {
-    font-size: 13px;
+    font-size: 0.8125rem;
     color: var(--mute);
   }
 
+  /* Banner pesan / status */
   .msg {
-    border-radius: 10px;
+    border-radius: 0.625rem;
+    border: 1px solid var(--line);
     background-color: var(--amb);
-    padding-left: 0.875rem;
-    padding-right: 0.875rem;
-    padding-top: 0.625rem;
-    padding-bottom: 0.625rem;
+    padding: 0.75rem 0.875rem;
+    font-size: 0.9375rem;
   }
 
+  /* Judul bagian */
   .h2 {
-    font-size: clamp(26px, 3.6vw, 36px);
-    line-height: 1.05;
-    font-weight: 800;
+    font-size: clamp(22px, 3vw, 30px);
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.01em;
   }
 
+  /* Area unggah (drag & drop) */
   .drop {
     display: flex;
     cursor: pointer;
     align-items: center;
     gap: 0.75rem;
     border-radius: 0.75rem;
-    border-width: 2px;
-    border-style: dashed;
-    border-color: var(--brown);
+    border: 1.5px dashed var(--line);
     background-color: var(--card);
-    padding-left: 1rem;
-    padding-right: 1rem;
-    padding-top: 0.875rem;
-    padding-bottom: 0.875rem;
+    padding: 1rem;
+    color: var(--mute);
+    transition: border-color 0.12s ease, background-color 0.12s ease;
+  }
+
+  .drop:hover {
+    border-color: var(--brown);
   }
 }
 
+/* Fokus keyboard: aksen, tidak mencolok */
 :focus-visible {
-  outline: 3px solid var(--mag);
+  outline: 2px solid var(--brown);
   outline-offset: 2px;
-}
-
-/* Header mobile: pastikan tombol keluar tidak terpotong di layar kecil */
-@media (max-width: 640px) {
-  header .flex {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 1rem;
-  }
-  header nav {
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  header nav::-webkit-scrollbar {
-    display: none;
-  }
-  header button {
-    width: 100%;
-    justify-content: center;
-  }
-}
-
-/* Section heading konsisten di semua tab */
-.section-head {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-/* Aksi tombol utama lebih menonjol */
-.btn-primary {
-  display: inline-flex;
-  min-height: 2.75rem;
-  cursor: pointer;
-  align-items: center;
-  justify-content: center;
-  border-radius: 10px;
-  border-width: 1.5px;
-  border-color: var(--ink);
-  background-color: var(--ink);
-  padding-left: 18px;
-  padding-right: 18px;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--bg);
-}
-
-/* Card stat untuk ringkasan angka */
-.stat-card {
-  border-radius: 0.75rem;
-  border-width: 1px;
-  border-color: var(--line);
-  background-color: var(--card);
-  padding: 1rem;
-}
-
-.stat-card .stat-value {
-  display: block;
-  font-size: 22px;
-  white-space: nowrap;
-  color: var(--ink);
-  font-weight: 800;
-}
-
-@media (max-width: 640px) {
-  .stat-card .stat-value {
-    font-size: 1.125rem;
-    line-height: 1.75rem;
-  }
-}
-
-.stat-card .stat-label {
-  font-size: 0.875rem;
-  color: var(--mute);
 }

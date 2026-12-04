@@ -1,11 +1,11 @@
 export const BASE_CATEGORIES = ["Desain", "Cetak", "Toko", "Kaca", "Lainnya"] as const;
 
 const COLORS: Record<string, string> = {
-  desain: "#bfe3ee",
-  cetak: "#f6d7b8",
-  toko: "#d9ecd0",
-  kaca: "#d6dcff",
-  lainnya: "#e6e1d6",
+  desain: "#dbeafe",
+  cetak: "#fde9d3",
+  toko: "#dcf1e2",
+  kaca: "#e4e1fb",
+  lainnya: "#e9ebef",
 };
 
 export function categoryColor(c: string) {
@@ -13,5 +13,5 @@ export function categoryColor(c: string) {
   if (COLORS[k]) return COLORS[k];
   let h = 0;
   for (const ch of k) h = (h * 31 + ch.charCodeAt(0)) % 360;
-  return `hsl(${h} 70% 85%)`;
+  return `hsl(${h} 45% 88%)`;
 }
