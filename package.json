@@ -3,10 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
     "start": "wrangler pages dev",
     "lint": "eslint",
+    "lint:css": "stylelint \"src/**/*.css\"",
     "postinstall": "node scripts/copy-pdf-worker.mjs",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.functions.json",
     "preview": "next build && wrangler pages dev",
@@ -30,6 +31,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "stylelint": "^18.2.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "wrangler": "^4.170.0"

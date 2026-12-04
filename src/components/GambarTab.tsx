@@ -107,12 +107,15 @@ export default function GambarTab() {
   }, [files, max, fmt, q]);
 
   return (
-    <section>
-      <h2 className="h2">Alat Gambar</h2>
-      <p className="mb-5 text-mute">Perkecil dan kompres foto untuk media sosial atau WhatsApp, ubah format, dan ambil palet warnanya. Semua diproses di browser.</p>
-      <div className="card">
+    <section className="space-y-6">
+      <div className="flex flex-col gap-2">
+        <h2 className="h2">Alat Gambar</h2>
+        <p className="text-mute">Perkecil dan kompres foto untuk media sosial atau WhatsApp, ubah format, dan ambil palet warnanya. Semua diproses di browser.</p>
+      </div>
+
+      <div className="card p-4">
         <label
-          className={`drop ${drag ? "bg-sea" : ""}`}
+          className={`drop flex flex-col items-center gap-3 rounded-xl border-2 border-dashed border-brown bg-card px-6 py-4 ${drag ? "bg-sea" : ""}`}
           tabIndex={0}
           onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), fileRef.current?.click())}
           onDragOver={(e) => (e.preventDefault(), setDrag(true))}
@@ -128,10 +131,10 @@ export default function GambarTab() {
             <circle cx="14" cy="16" r="3" fill="#d6127e" />
             <path d="M6 31l10-10 7 7 4-4 9 9" fill="none" stroke="currentColor" strokeWidth="2" />
           </svg>
-          <span>
+          <div className="text-center">
             <b className="block">Pilih atau seret foto</b>
             <small className="text-mute">JPG, PNG atau WebP · bisa beberapa sekaligus</small>
-          </span>
+          </div>
           <input
             ref={fileRef}
             type="file"
@@ -144,7 +147,7 @@ export default function GambarTab() {
             }}
           />
         </label>
-        <div className="mt-3 flex flex-wrap items-end gap-2.5">
+        <div className="mt-4 flex flex-wrap items-end gap-2.5 w-full">
           <label className="field flex-[1_1_120px]">
             Lebar maksimal (px)
             <input className="input" type="number" min={16} value={max} onChange={(e) => setMax(Number(e.target.value) || 1080)} />
@@ -162,7 +165,7 @@ export default function GambarTab() {
             <input type="range" min={40} max={100} value={q} onChange={(e) => setQ(Number(e.target.value))} className="min-h-11 accent-brown" />
           </label>
         </div>
-        <div className="mt-2.5 flex flex-wrap gap-1.5">
+        <div className="mt-3 flex flex-wrap gap-1.5">
           {[
             ["Instagram 1080", 1080],
             ["WhatsApp 1600", 1600],
@@ -176,14 +179,14 @@ export default function GambarTab() {
         </div>
       </div>
 
-      {msg && <p className="msg mt-3.5">{msg}</p>}
+      {msg && <div className="msg rounded-xl p-3">{msg}</div>}
 
-      <div className="mt-3.5 grid gap-3">
+      <div className="grid gap-3">
         {outs.map((o) => (
           <div key={o.key} className="card grid grid-cols-[96px_1fr_auto] items-center gap-3 max-sm:grid-cols-[72px_1fr]">
             {o.src ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={o.src} alt="" className="h-[72px] w-24 rounded-lg object-cover max-sm:h-14 max-sm:w-[72px]" />
+              <img src={o.src} alt="" className="h-18 w-24 rounded-lg object-cover max-sm:h-14 max-sm:w-18" />
             ) : (
               <span />
             )}
@@ -201,13 +204,16 @@ export default function GambarTab() {
       </div>
 
       {pal && (
-        <div className="card mt-3.5">
-          <b>Palet warna</b> <span className="note">dari {pal.from}</span>
-          <div className="mt-2.5 flex flex-wrap gap-2">
+        <div className="card p-4">
+          <div className="flex items-center gap-2 mb-3">
+            <b>Palet warna</b>
+            <span className="note text-sm">dari {pal.from}</span>
+          </div>
+          <div className="flex flex-wrap gap-2">
             {pal.colors.map((c) => (
               <button
                 key={c}
-                className="flex min-h-[76px] w-[92px] items-end justify-center rounded-[10px] border border-line p-1 text-xs font-bold"
+                className="flex min-h-19 w-23 items-end justify-center rounded-[10px] border border-line p-1 text-xs font-bold"
                 style={{ background: c }}
                 onClick={async () => {
                   try {
@@ -222,7 +228,7 @@ export default function GambarTab() {
               </button>
             ))}
           </div>
-          <p className="note mt-2">Klik warna untuk menyalin kode HEX-nya.</p>
+          <p className="note mt-3 text-sm">Klik warna untuk menyalin kode HEX-nya.</p>
         </div>
       )}
     </section>

@@ -1,0 +1,6 @@
+{
+  // Tailwind CSS v4 uses custom at-rules (@theme, @layer, @import) that the
+  // built-in CSS language server doesn't recognize as standard CSS. Suppress
+  // the false-positive "Unknown at rule" diagnostics.
+  "css.lint.unknownAtRules": "ignore"
+}

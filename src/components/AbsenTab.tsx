@@ -227,14 +227,14 @@ export default function AbsenTab({ state, reload, saveSetting, onError }: Props)
   const per = cols.length ? `${fmtD(cols[0])} – ${fmtD(cols[cols.length - 1])}` : "–";
 
   return (
-    <section>
-      <h2 className="h2">Rekap Absen Mingguan</h2>
-      <p className="mb-5 text-mute">Masukkan file dari Attendance Management, rekap langsung jadi, tersimpan, dan siap cetak.</p>
+    <section className="space-y-6">
+      <div className="flex flex-col gap-2">
+        <h2 className="h2">Rekap Absen Mingguan</h2>
+        <p className="text-mute">Masukkan file dari Attendance Management, rekap langsung jadi, tersimpan, dan siap cetak.</p>
+      </div>
 
-      <div className="mb-4 flex flex-wrap items-center gap-3">
-        <label
-          className={`drop flex-[1_1_320px] ${drag ? "bg-sea" : ""}`}
-          tabIndex={0}
+      <div className="card grid grid-cols-[repeat(auto-fit,minmax(max(200px,1fr),1fr))] gap-4">
+        <div className="drop flex flex-col items-center gap-3 rounded-xl border-2 border-dashed border-brown bg-card px-6 py-4" tabIndex={0}
           onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), fileRef.current?.click())}
           onDragOver={(e) => (e.preventDefault(), setDrag(true))}
           onDragLeave={() => setDrag(false)}
@@ -250,10 +250,10 @@ export default function AbsenTab({ state, reload, saveSetting, onError }: Props)
             <circle cx="29" cy="30" r="7" fill="#d6127e" />
             <path d="M29 26v8M25 30h8" stroke="#fff" strokeWidth="2" />
           </svg>
-          <span>
+          <div className="text-center">
             <b className="block">Pilih atau seret file absen</b>
             <small className="text-mute">PDF, Excel (.xls/.xlsx) atau CSV dari Attendance Management</small>
-          </span>
+          </div>
           <input
             ref={fileRef}
             type="file"
@@ -264,16 +264,18 @@ export default function AbsenTab({ state, reload, saveSetting, onError }: Props)
               e.target.value = "";
             }}
           />
-        </label>
-        <button className="btn" disabled={!list.length} onClick={downloadPdf}>
-          Unduh PDF untuk dicetak
-        </button>
-        <button className="btn btn-alt" disabled={!list.length} onClick={copyExcel}>
-          Salin ke Excel
-        </button>
+        </div>
+        <div className="flex flex-col justify-center gap-2">
+          <button className="btn w-full" disabled={!list.length} onClick={downloadPdf}>
+            Unduh PDF untuk dicetak
+          </button>
+          <button className="btn btn-alt w-full" disabled={!list.length} onClick={copyExcel}>
+            Salin ke Excel
+          </button>
+        </div>
       </div>
 
-      <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[15px]">
+      <div className="card p-4 grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-3 text-[14px]">
         <label className="flex items-center gap-2">
           Riwayat
           <select
@@ -296,16 +298,18 @@ export default function AbsenTab({ state, reload, saveSetting, onError }: Props)
       </div>
 
       {msg && (
-        <p className="msg mb-3" role="status">
+        <div className="msg rounded-xl p-3" role="status">
           {msg}
-        </p>
+        </div>
       )}
 
       {!recap ? (
-        <div className="card text-mute">Belum ada rekap. Masukkan file absen minggu ini untuk mulai.</div>
+        <div className="card min-h-50 flex flex-col items-center justify-center gap-2 text-mute">
+          Belum ada rekap. Masukkan file absen minggu ini untuk mulai.
+        </div>
       ) : (
         <>
-          <div className="mb-3.5 flex flex-wrap gap-x-7 gap-y-2 rounded-b-[10px] border-t-[3px] border-brown bg-card px-4 py-3">
+          <div className="card rounded-b-[10px] border-t-[3px] border-brown p-4 grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-4">
             {[
               ["Periode", per],
               ["Karyawan", list.length + " orang"],
@@ -385,29 +389,31 @@ export default function AbsenTab({ state, reload, saveSetting, onError }: Props)
             </table>
           </div>
 
-          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-mute">
+          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-mute">
             <span><i className="mr-1.5 inline-block size-3.5 rounded-[3px] bg-amb align-[-2px]" />½ setengah hari</span>
             <span><i className="mr-1.5 inline-block size-3.5 rounded-[3px] bg-late align-[-2px]" />Lewat batas jam masuk</span>
             <span><i className="mr-1.5 inline-block size-3.5 rounded-[3px] align-[-2px] shadow-[inset_0_0_0_2px_var(--brown)]" />Diubah manual</span>
             <span>Klik sel: otomatis → 1 hari → ½ hari → tidak dihitung</span>
           </div>
-          <p className="note mt-3.5">
-            Sumber: {recap.source}.{" "}
-            <button
-              className="underline"
-              onClick={async () => {
-                if (!window.confirm("Hapus rekap periode ini dari riwayat?")) return;
-                await api(`/api/recaps/${recap.id}`, send("DELETE"));
-                await reload();
-              }}
-            >
-              Hapus rekap ini
-            </button>
-          </p>
-          <p className="note">
-            Total hari = jumlah tanggal yang punya scan, termasuk hari Minggu. Setengah hari otomatis jika scan pertama mulai jam yang diatur, atau ada
-            scan pulang sebelum jam yang diatur. Batas jam masuk tidak berlaku hari Minggu. Nama yang sama (beda huruf besar/kecil) digabung.
-          </p>
+          <div className="card p-3">
+            <p className="note mb-2">
+              Sumber: {recap.source}.{" "}
+              <button
+                className="underline"
+                onClick={async () => {
+                  if (!window.confirm("Hapus rekap periode ini dari riwayat?")) return;
+                  await api(`/api/recaps/${recap.id}`, send("DELETE"));
+                  await reload();
+                }}
+              >
+                Hapus rekap ini
+              </button>
+            </p>
+            <p className="note">
+              Total hari = jumlah tanggal yang punya scan, termasuk hari Minggu. Setengah hari otomatis jika scan pertama mulai jam yang diatur, atau ada
+              scan pulang sebelum jam yang diatur. Batas jam masuk tidak berlaku hari Minggu. Nama yang sama (beda huruf besar/kecil) digabung.
+            </p>
+          </div>
         </>
       )}
     </section>

@@ -59,38 +59,192 @@ body {
 
 @layer components {
   .btn {
-    @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[10px] border-[1.5px] border-ink bg-ink px-[18px] text-[15px] font-semibold text-bg disabled:cursor-default disabled:opacity-45;
+    display: inline-flex;
+    min-height: 2.75rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    border-width: 1.5px;
+    border-color: var(--ink);
+    background-color: var(--ink);
+    padding-left: 18px;
+    padding-right: 18px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--bg);
   }
+
+  .btn:disabled {
+    cursor: default;
+    opacity: 0.45;
+  }
+
   .btn-alt {
-    @apply bg-transparent text-ink;
+    background-color: transparent;
+    color: var(--ink);
   }
+
   .chip {
-    @apply min-h-9 cursor-pointer rounded-full border-[1.5px] border-line bg-bg px-3 text-sm font-semibold text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-bg;
+    min-height: 2.25rem;
+    cursor: pointer;
+    border-radius: 9999px;
+    border-width: 1.5px;
+    border-color: var(--line);
+    background-color: var(--bg);
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink);
   }
+
+  .chip[aria-pressed="true"] {
+    border-color: var(--ink);
+    background-color: var(--ink);
+    color: var(--bg);
+  }
+
   .card {
-    @apply rounded-xl border border-line bg-card p-4;
+    border-radius: 0.75rem;
+    border-width: 1px;
+    border-color: var(--line);
+    background-color: var(--card);
+    padding: 1rem;
   }
+
   .field {
-    @apply flex flex-col gap-1 text-sm text-mute;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--mute);
   }
+
   .input {
-    @apply min-h-11 rounded-lg border-[1.5px] border-line bg-bg px-2.5 text-base text-ink;
+    min-height: 2.75rem;
+    border-radius: 0.5rem;
+    border-width: 1.5px;
+    border-color: var(--line);
+    background-color: var(--bg);
+    padding-left: 0.625rem;
+    padding-right: 0.625rem;
+    font-size: 1rem;
+    color: var(--ink);
   }
+
   .note {
-    @apply text-[13px] text-mute;
+    font-size: 13px;
+    color: var(--mute);
   }
+
   .msg {
-    @apply rounded-[10px] bg-amb px-3.5 py-2.5;
+    border-radius: 10px;
+    background-color: var(--amb);
+    padding-left: 0.875rem;
+    padding-right: 0.875rem;
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem;
   }
+
   .h2 {
-    @apply text-[clamp(26px,3.6vw,36px)] leading-[1.05] font-extrabold;
+    font-size: clamp(26px, 3.6vw, 36px);
+    line-height: 1.05;
+    font-weight: 800;
   }
+
   .drop {
-    @apply flex cursor-pointer items-center gap-3 rounded-xl border-2 border-dashed border-brown bg-card px-4 py-3.5;
+    display: flex;
+    cursor: pointer;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 0.75rem;
+    border-width: 2px;
+    border-style: dashed;
+    border-color: var(--brown);
+    background-color: var(--card);
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: 0.875rem;
+    padding-bottom: 0.875rem;
   }
 }
 
 :focus-visible {
   outline: 3px solid var(--mag);
   outline-offset: 2px;
+}
+
+/* Header mobile: pastikan tombol keluar tidak terpotong di layar kecil */
+@media (max-width: 640px) {
+  header .flex {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+  header nav {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  header nav::-webkit-scrollbar {
+    display: none;
+  }
+  header button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Section heading konsisten di semua tab */
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Aksi tombol utama lebih menonjol */
+.btn-primary {
+  display: inline-flex;
+  min-height: 2.75rem;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border-width: 1.5px;
+  border-color: var(--ink);
+  background-color: var(--ink);
+  padding-left: 18px;
+  padding-right: 18px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--bg);
+}
+
+/* Card stat untuk ringkasan angka */
+.stat-card {
+  border-radius: 0.75rem;
+  border-width: 1px;
+  border-color: var(--line);
+  background-color: var(--card);
+  padding: 1rem;
+}
+
+.stat-card .stat-value {
+  display: block;
+  font-size: 22px;
+  white-space: nowrap;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+@media (max-width: 640px) {
+  .stat-card .stat-value {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+}
+
+.stat-card .stat-label {
+  font-size: 0.875rem;
+  color: var(--mute);
 }

@@ -77,12 +77,15 @@ export default function QrTab({ settings, saveSetting }: Props) {
   }
 
   return (
-    <section>
-      <h2 className="h2">QR Code</h2>
-      <p className="mb-5 text-mute">Buat QR untuk brosur, stiker, nota atau katalog: WhatsApp toko, lokasi, atau link apa saja.</p>
-      <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))]">
-        <div className="card">
-          <div className="mb-2.5 flex flex-wrap gap-1.5">
+    <section className="space-y-6">
+      <div className="flex flex-col gap-2">
+        <h2 className="h2">QR Code</h2>
+        <p className="text-mute">Buat QR untuk brosur, stiker, nota atau katalog: WhatsApp toko, lokasi, atau link apa saja.</p>
+      </div>
+
+      <div className="grid gap-6 grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))]">
+        <div className="card p-4">
+          <div className="mb-3 flex flex-wrap gap-1.5">
             <button className="chip" aria-pressed={type === "wa"} onClick={() => setType("wa")}>
               WhatsApp
             </button>
@@ -92,26 +95,26 @@ export default function QrTab({ settings, saveSetting }: Props) {
           </div>
           {type === "wa" ? (
             <>
-              <label className="field">
+              <label className="field mb-3">
                 Nomor WhatsApp
                 <input className="input" inputMode="tel" placeholder="0812xxxxxxx" value={no} onChange={(e) => setNo(e.target.value)} onBlur={() => saveSetting("qrNo", no)} />
               </label>
-              <label className="field mt-2.5">
+              <label className="field mb-3">
                 Pesan pembuka (opsional)
                 <input className="input" placeholder="Halo Toko Mantap, saya mau tanya harga…" value={pesan} onChange={(e) => setPesan(e.target.value)} />
               </label>
             </>
           ) : (
-            <label className="field">
+            <label className="field mb-3">
               Link atau teks
               <input className="input" placeholder="https://maps.app.goo.gl/… atau link katalog" value={text} onChange={(e) => setText(e.target.value)} />
             </label>
           )}
-          <label className="field mt-2.5">
+          <label className="field mb-3">
             Tulisan di bawah QR (opsional)
             <input className="input" placeholder="Scan untuk chat WhatsApp" value={label} onChange={(e) => setLabel(e.target.value)} onBlur={() => saveSetting("qrLabel", label)} />
           </label>
-          <div className="mt-2.5 flex flex-wrap items-end gap-2.5">
+          <div className="flex flex-wrap items-end gap-2.5">
             <label className="field flex-[1_1_120px]">
               Ukuran
               <select className="input" value={size} onChange={(e) => setSize(Number(e.target.value))}>
@@ -125,11 +128,11 @@ export default function QrTab({ settings, saveSetting }: Props) {
               <input type="color" className="input w-16 p-0.5" value={color} onChange={(e) => setColor(e.target.value)} />
             </label>
           </div>
-          <button className="btn mt-3.5" disabled={!data} onClick={download}>
+          <button className="btn w-full" disabled={!data} onClick={download}>
             Unduh PNG
           </button>
         </div>
-        <div className="flex min-h-[280px] items-center justify-center rounded-xl bg-white p-4">
+        <div className="flex min-h-70 items-center justify-center rounded-xl bg-white p-4">
           <canvas ref={cvRef} width={300} height={300} className="h-auto max-w-full [image-rendering:pixelated]" aria-label="Pratinjau QR code" />
         </div>
       </div>

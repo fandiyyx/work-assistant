@@ -49,3 +49,10 @@ cloudflare-env.d.ts.bak
 
 # pdf.js worker copied at install time
 /public/pdf.worker.min.mjs
+
+# stray dev logs / accidental shell artifacts
+dev*.log
+dev-output.txt
+dev-error.txt
+null
+/echo

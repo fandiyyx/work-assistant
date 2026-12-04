@@ -107,16 +107,18 @@ export default function TugasTab({ state, setState, saveSetting, onError }: Prop
     .sort((a, b) => Number(a.done) - Number(b.done) || (a.due || "9999").localeCompare(b.due || "9999") || b.id - a.id);
 
   return (
-    <section>
-      <h2 className="h2">Daftar Tugas</h2>
-      <p className="mb-5 text-mute">Catat pekerjaan desain, cetak, kaca dan toko. Tersimpan di Cloudflare R2, bisa dibuka dari perangkat mana saja.</p>
+    <section className="space-y-6">
+      <div className="flex flex-col gap-2">
+        <h2 className="h2">Daftar Tugas</h2>
+        <p className="text-mute">Catat pekerjaan desain, cetak, kaca dan toko. Tersimpan di Cloudflare R2, bisa dibuka dari perangkat mana saja.</p>
+      </div>
 
-      <form className="card flex flex-wrap items-end gap-2.5" onSubmit={add}>
-        <label className="field flex-[3_1_260px]">
+      <form className="card p-4 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-3" onSubmit={add}>
+        <label className="field flex-col">
           Tugas
           <input ref={textRef} className="input" value={text} onChange={(e) => setText(e.target.value)} placeholder="Contoh: desain banner promo vinyl 1×3 m" required />
         </label>
-        <label className="field flex-[1_1_140px]">
+        <label className="field flex-col">
           Kategori
           <select
             className="input"
@@ -135,19 +137,21 @@ export default function TugasTab({ state, setState, saveSetting, onError }: Prop
           </select>
         </label>
         {cat === "__new" && (
-          <label className="field flex-[1_1_140px]">
+          <label className="field flex-col">
             Kategori baru
             <input ref={newRef} className="input" value={newCat} onChange={(e) => setNewCat(e.target.value)} placeholder="Misal: Pengiriman" />
           </label>
         )}
-        <label className="field flex-[1_1_140px]">
+        <label className="field flex-col">
           Tenggat
           <input type="date" className="input" value={due} onChange={(e) => setDue(e.target.value)} />
         </label>
-        <button className="btn" disabled={busy}>
-          Tambah
-        </button>
-        <div className="flex basis-full flex-wrap items-center gap-1.5">
+        <div className="flex flex-col justify-end">
+          <button className="btn w-full" disabled={busy}>
+            Tambah
+          </button>
+        </div>
+        <div className="col-span-full flex flex-wrap items-center gap-1.5">
           <span className="note">Tenggat cepat:</span>
           {[
             ["Hari ini", plusDays(0)],
@@ -161,7 +165,7 @@ export default function TugasTab({ state, setState, saveSetting, onError }: Prop
         </div>
       </form>
 
-      <div className="my-2.5 flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap gap-1.5">
         {(
           [
             ["aktif", "Belum selesai"],
@@ -178,14 +182,14 @@ export default function TugasTab({ state, setState, saveSetting, onError }: Prop
         </button>
       </div>
 
-      <ul className="card !p-0">
+      <ul className="card p-0!">
         {!shown.length && <li className="p-4 text-mute">{filter === "selesai" ? "Belum ada tugas selesai." : "Tidak ada tugas. Tambahkan di atas."}</li>}
         {shown.map((t) => {
           const over = t.due && !t.done && t.due < today;
           const isToday = t.due === today;
           return (
             <li key={t.id} className="flex items-center gap-3 border-b border-line px-3 py-2.5 last:border-0">
-              <input type="checkbox" className="size-[22px] flex-none accent-brown" checked={t.done} onChange={() => toggle(t)} aria-label="Tandai selesai" />
+              <input type="checkbox" className="size-5.5 flex-none accent-brown" checked={t.done} onChange={() => toggle(t)} aria-label="Tandai selesai" />
               <span className={`flex-1 ${t.done ? "text-mute line-through" : ""}`}>
                 {t.text}
                 <span className="block text-[13px] text-mute">

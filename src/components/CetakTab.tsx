@@ -52,30 +52,37 @@ export default function CetakTab() {
   );
 
   return (
-    <section>
-      <h2 className="h2">Ukuran Cetak</h2>
-      <p className="mb-5 text-mute">Ubah ukuran cetak ke piksel untuk membuat file desain, atau cek apakah gambar cukup tajam untuk dicetak.</p>
-      <div className="my-2.5 flex flex-wrap gap-1.5">
-        {PRESETS.map((p) => (
-          <button
-            key={p[0]}
-            className="chip"
-            onClick={() => {
-              setW(p[1]);
-              setH(p[2]);
-              setU(p[3]);
-              setDpi(p[4]);
-              setBleed(p[5]);
-            }}
-          >
-            {p[0]}
-          </button>
-        ))}
+    <section className="space-y-6">
+      <div className="flex flex-col gap-2">
+        <h2 className="h2">Ukuran Cetak</h2>
+        <p className="text-mute">Ubah ukuran cetak ke piksel untuk membuat file desain, atau cek apakah gambar cukup tajam untuk dicetak.</p>
       </div>
-      <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))]">
-        <div className="card">
-          <b>Ukuran cetak → ukuran file desain</b>
-          <div className="mt-2.5 flex flex-wrap items-end gap-2.5">
+
+      <div className="card p-4">
+        <b className="block mb-3">Preset ukuran umum</b>
+        <div className="flex flex-wrap gap-1.5">
+          {PRESETS.map((p) => (
+            <button
+              key={p[0]}
+              className="chip"
+              onClick={() => {
+                setW(p[1]);
+                setH(p[2]);
+                setU(p[3]);
+                setDpi(p[4]);
+                setBleed(p[5]);
+              }}
+            >
+              {p[0]}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="grid gap-6 grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))]">
+        <div className="card p-4">
+          <b className="block mb-3">Ukuran cetak → ukuran file desain</b>
+          <div className="mb-3 flex flex-wrap items-end gap-2.5">
             {nIn(w, setW, "Lebar")}
             {nIn(h, setH, "Tinggi")}
             <label className="field flex-[1_1_120px]">
@@ -88,14 +95,14 @@ export default function CetakTab() {
               </select>
             </label>
           </div>
-          <div className="mt-2.5 flex flex-wrap items-end gap-2.5">
+          <div className="mb-4 flex flex-wrap items-end gap-2.5">
             {nIn(dpi, setDpi, "Resolusi (DPI)", 1)}
             {nIn(bleed, setBleed, "Bleed tiap sisi (mm)", 0.5)}
           </div>
-          <div className="mt-3.5 text-[clamp(30px,5vw,46px)] leading-tight font-extrabold whitespace-nowrap">
+          <div className="text-[clamp(30px,5vw,46px)] leading-tight font-extrabold whitespace-nowrap">
             {outW.toLocaleString("id-ID")} × {outH.toLocaleString("id-ID")} px
           </div>
-          <dl className="mt-2.5 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[15px]">
+          <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[15px]">
             <dt className="text-mute">Ukuran dengan bleed</dt>
             <dd className="font-semibold">
               {dec(wi * 2.54)} × {dec(hi * 2.54)} cm
@@ -108,13 +115,13 @@ export default function CetakTab() {
             <dd className="font-semibold">{w && h ? dec(w / h, 2) + " : 1" : "–"}</dd>
           </dl>
         </div>
-        <div className="card">
-          <b>Cek ketajaman gambar</b>
-          <div className="mt-2.5 flex flex-wrap items-end gap-2.5">
+        <div className="card p-4">
+          <b className="block mb-3">Cek ketajaman gambar</b>
+          <div className="mb-3 flex flex-wrap items-end gap-2.5">
             {nIn(pw, setPw, "Lebar gambar (px)", 1)}
             {nIn(ph, setPh, "Tinggi gambar (px)", 1)}
           </div>
-          <p className="note mt-2">Ukuran cetak diambil dari kartu sebelah. Atau ambil ukuran dari file:</p>
+          <p className="note mb-3">Ukuran cetak diambil dari kartu sebelah. Atau ambil ukuran dari file:</p>
           <input
             type="file"
             accept="image/*"
@@ -130,10 +137,10 @@ export default function CetakTab() {
               } catch {}
             }}
           />
-          <div className="mt-3.5 text-[clamp(30px,5vw,46px)] leading-tight font-extrabold">{eff ? Math.round(eff) + " DPI" : "–"}</div>
+          <div className="mt-4 text-[clamp(30px,5vw,46px)] leading-tight font-extrabold">{eff ? Math.round(eff) + " DPI" : "–"}</div>
           {eff > 0 && <div className={`mt-3 rounded-[10px] px-3 py-2.5 font-semibold ${verdict[0]}`}>{verdict[1]}</div>}
           {eff > 0 && (
-            <dl className="mt-2.5 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[15px]">
+            <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[15px]">
               <dt className="text-mute">Ukuran cetak maks. di 150 DPI</dt>
               <dd className="font-semibold">
                 {((pw / 150) * 2.54).toFixed(0)} × {((ph / 150) * 2.54).toFixed(0)} cm
@@ -148,9 +155,10 @@ export default function CetakTab() {
           )}
         </div>
       </div>
-      <p className="note mt-3.5">
-        Patokan umum: banner/spanduk dilihat dari jauh cukup 72–100 DPI, X-banner dan poster 150 DPI, stiker, brosur dan kartu nama 300 DPI.
-      </p>
+
+      <div className="card p-4">
+        <p className="note mb-0">Patokan umum: banner/spanduk dilihat dari jauh cukup 72–100 DPI, X-banner dan poster 150 DPI, stiker, brosur dan kartu nama 300 DPI.</p>
+      </div>
     </section>
   );
 }
