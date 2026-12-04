@@ -95,7 +95,7 @@ export default function App() {
   return (
     <>
       <header className="sticky top-0 z-10 border-b border-line bg-card">
-        <div className="mx-auto flex h-14 max-w-[1240px] items-center gap-4 px-[max(4vw,16px)]">
+        <div className="mx-auto flex h-14 max-w-310 items-center gap-4 px-[max(4vw,16px)]">
           <div className="text-[17px] font-bold tracking-tight">Work Assistant</div>
           <button
             className="btn btn-alt ml-auto h-9 min-h-0 px-3 text-sm"
@@ -108,7 +108,7 @@ export default function App() {
             Keluar
           </button>
         </div>
-        <nav className="mx-auto flex max-w-[1240px] gap-1 overflow-x-auto px-[max(4vw,16px)]">
+        <nav className="mx-auto flex max-w-310 gap-1 overflow-x-auto px-[max(4vw,16px)]">
           {TABS.map(([k, label]) => (
             <a
               key={k}
@@ -122,7 +122,7 @@ export default function App() {
         </nav>
       </header>
 
-      <main className="mx-auto max-w-[1240px] px-[max(4vw,16px)] py-[clamp(20px,3.5vw,48px)]">
+      <main className="mx-auto max-w-310 px-[max(4vw,16px)] py-[clamp(20px,3.5vw,48px)]">
         {error && (
           <div className="msg mb-4" role="alert">
             {error}
