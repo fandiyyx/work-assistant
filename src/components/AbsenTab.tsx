@@ -234,7 +234,12 @@ export default function AbsenTab({ state, reload, saveSetting, onError }: Props)
       </div>
 
       <div className="card grid grid-cols-[repeat(auto-fit,minmax(max(200px,1fr),1fr))] gap-4">
-        <div className="drop flex flex-col items-center gap-3 rounded-xl border-2 border-dashed border-brown bg-card px-6 py-4" tabIndex={0}
+        <div
+          className={`drop flex flex-col items-center gap-3 rounded-xl border-2 border-dashed border-brown px-6 py-4 ${drag ? "bg-sea" : "bg-card"}`}
+          role="button"
+          tabIndex={0}
+          aria-label="Pilih atau seret file absen"
+          onClick={(e) => e.target !== fileRef.current && fileRef.current?.click()}
           onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), fileRef.current?.click())}
           onDragOver={(e) => (e.preventDefault(), setDrag(true))}
           onDragLeave={() => setDrag(false)}
@@ -309,7 +314,7 @@ export default function AbsenTab({ state, reload, saveSetting, onError }: Props)
         </div>
       ) : (
         <>
-          <div className="card rounded-b-[10px] border-t-[3px] border-brown p-4 grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-4">
+          <div className="card rounded-b-[10px] border-t-[3px] border-brown p-4 flex flex-wrap gap-x-10 gap-y-3">
             {[
               ["Periode", per],
               ["Karyawan", list.length + " orang"],
@@ -390,8 +395,8 @@ export default function AbsenTab({ state, reload, saveSetting, onError }: Props)
           </div>
 
           <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-mute">
-            <span><i className="mr-1.5 inline-block size-3.5 rounded-[3px] bg-amb align-[-2px]" />½ setengah hari</span>
-            <span><i className="mr-1.5 inline-block size-3.5 rounded-[3px] bg-late align-[-2px]" />Lewat batas jam masuk</span>
+            <span><i className="mr-1.5 inline-block size-3.5 rounded-[3px] border border-mute/40 bg-amb align-[-2px]" />½ setengah hari</span>
+            <span><i className="mr-1.5 inline-block size-3.5 rounded-[3px] border border-mute/40 bg-late align-[-2px]" />Lewat batas jam masuk</span>
             <span><i className="mr-1.5 inline-block size-3.5 rounded-[3px] align-[-2px] shadow-[inset_0_0_0_2px_var(--brown)]" />Diubah manual</span>
             <span>Klik sel: otomatis → 1 hari → ½ hari → tidak dihitung</span>
           </div>
