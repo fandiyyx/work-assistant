@@ -115,7 +115,7 @@ export default function GambarTab() {
 
       <div className="card p-4">
         <label
-          className={`drop flex flex-col items-center gap-3 rounded-xl border-2 border-dashed border-brown bg-card px-6 py-4 ${drag ? "bg-sea" : ""}`}
+          className={`drop flex flex-col items-center gap-3 rounded-xl border-2 border-dashed border-brown px-6 py-4 ${drag ? "bg-sea" : "bg-card"}`}
           tabIndex={0}
           onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), fileRef.current?.click())}
           onDragOver={(e) => (e.preventDefault(), setDrag(true))}
